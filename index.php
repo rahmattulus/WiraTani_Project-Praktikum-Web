@@ -25,7 +25,7 @@ if (!function_exists('wt_ikon')) {
             'check'  => '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
             'users'  => '<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="M16 5.2a3.2 3.2 0 0 1 0 5.6M18 14.8c1.8.7 3 2.4 3 5.2"/>',
         ];
-        return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' . ($p[$k] ?? '') . '</svg>';
+        return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' . ($p[$k] ?? '') . '</svg>';
     }
 }
 
@@ -94,18 +94,55 @@ $judul_halaman = 'Panen dihargai adil, usaha tani tercatat rapi';
 include __DIR__ . '/includes/header.php';
 ?>
 
-<div class="dash">
+<div class="wt-top">
   <section class="hero">
-    <p><strong>Ekosistem usaha tani digital</strong></p>
-    <h1>Panen dihargai adil,<br>usaha tani tercatat rapi</h1>
-    <p>
-      WiraTani mempertemukan petani, tengkulak, kios tani, dan buruh tani
-      dalam satu platform untuk membuat transaksi lebih terbuka, modal usaha
-      mudah tercatat, dan pekerjaan tani lebih transparan.
-    </p>
-    <div class="form-actions hero-actions">
-      <a class="btn btn-primary" href="<?= BASE_URL ?>/auth/register.php">Mulai sekarang</a>
-      <a class="btn btn-ghost" href="<?= BASE_URL ?>/publik/bursa.php">Lihat bursa kerja</a>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="hero-eyebrow"><i class="wt-dot" aria-hidden="true"></i>Ekosistem usaha tani digital</p>
+        <h1>Panen dihargai adil,<br>usaha tani tercatat rapi</h1>
+        <p class="hero-lead">
+          WiraTani mempertemukan petani, tengkulak, kios tani, dan buruh tani
+          dalam satu platform untuk membuat transaksi lebih terbuka, modal usaha
+          mudah tercatat, dan pekerjaan tani lebih transparan.
+        </p>
+        <div class="form-actions hero-actions">
+          <a class="btn btn-primary" href="<?= BASE_URL ?>/auth/register.php">Mulai sekarang</a>
+          <a class="btn btn-ghost" href="<?= BASE_URL ?>/publik/bursa.php">Lihat bursa kerja</a>
+        </div>
+      </div>
+
+      <aside class="hero-preview" aria-label="Pratinjau papan lelang dan catatan musim tanam">
+        <div class="hero-preview-card">
+          <div class="hero-preview-head">
+            <div>
+              <strong>Padi Ciherang · 2.400 kg</strong>
+              <span>Klaten · Harga dasar Rp 6.000/kg</span>
+            </div>
+            <span class="hero-live"><i class="wt-dot" aria-hidden="true"></i>Lelang aktif</span>
+          </div>
+          <div class="hero-bid-list">
+            <div class="hero-bid is-top">
+              <span>Hendra Jaya · Tunai</span>
+              <strong>Rp 6.350/kg</strong>
+            </div>
+            <div class="hero-bid">
+              <span>Agus Tani · Transfer</span>
+              <strong>Rp 6.200/kg</strong>
+            </div>
+            <div class="hero-bid">
+              <span>CV Sumber Makmur</span>
+              <strong>Rp 6.050/kg</strong>
+            </div>
+          </div>
+          <div class="hero-ledger">
+            <div>
+              <span>Musim Tanam ke-1</span>
+              <strong>Laba bersih Rp 7.300.000</strong>
+            </div>
+            <span class="hero-ledger-meta">Modal Rp 11.200.000</span>
+          </div>
+        </div>
+      </aside>
     </div>
   </section>
 
@@ -117,7 +154,7 @@ include __DIR__ . '/includes/header.php';
         Petani membuka lelang hasil panen. Tengkulak mengirim penawaran, dan petani
         memilih penawaran terbaik, sehingga harga tidak lagi ditentukan sepihak.
       </p>
-      <a class="card-link" href="<?= BASE_URL ?>/auth/login.php">Kelola lelang</a>
+      <a class="card-link" href="<?= BASE_URL ?>/auth/login.php">Kelola lelang &rarr;</a>
     </article>
 
     <article class="card">
@@ -127,7 +164,7 @@ include __DIR__ . '/includes/header.php';
         Pendapatan dari lelang dan biaya pupuk, bibit, serta sewa alat dari kios masuk
         ke catatan musim tanam, lengkap dengan laba atau rugi.
       </p>
-      <a class="card-link" href="<?= BASE_URL ?>/auth/login.php">Lihat pencatatan</a>
+      <a class="card-link" href="<?= BASE_URL ?>/auth/login.php">Lihat pencatatan &rarr;</a>
     </article>
 
     <article class="card">
@@ -137,20 +174,8 @@ include __DIR__ . '/includes/header.php';
         Petani memasang lowongan kerja harian dengan upah yang jelas. Buruh tani bisa
         melihat dan menghubungi petani tanpa perlu daftar.
       </p>
-      <a class="card-link" href="<?= BASE_URL ?>/publik/bursa.php">Lihat lowongan</a>
+      <a class="card-link" href="<?= BASE_URL ?>/publik/bursa.php">Lihat lowongan &rarr;</a>
     </article>
-  </section>
-
-  <section class="cta" aria-label="Kaitan dengan SDG 8">
-    <div class="cta-content">
-      <h2>Mendukung SDG 8: pekerjaan layak dan pertumbuhan ekonomi</h2>
-      <p>
-        Harga yang lebih adil dan peluang kerja yang terbuka membantu pelaku usaha tani
-        kecil tumbuh dengan penghasilan yang lebih layak.
-      </p>
-      <a class="btn" href="<?= BASE_URL ?>/auth/register.php">Mulai sekarang</a>
-    </div>
-    <span class="cta-decoration" aria-hidden="true"></span>
   </section>
 </div>
 
@@ -235,12 +260,16 @@ include __DIR__ . '/includes/header.php';
       <!-- EDIT: ganti blok .wt-mock ini dengan <img src="assets/img/lelang.png" alt="Halaman lelang"> kalau sudah ada screenshot -->
       <div class="wt-feature-visual">
         <div class="wt-mock">
-          <span class="wt-mock-tag">Contoh ilustrasi</span>
-          <h4>Padi · 2 ton</h4>
-          <small>Harga dasar Rp 6.000 / kg</small>
-          <div class="wt-bid wt-bid--top"><span>Tawaran 1</span><strong>Rp 6.350 / kg</strong></div>
-          <div class="wt-bid"><span>Tawaran 2</span><strong>Rp 6.200 / kg</strong></div>
-          <div class="wt-bid"><span>Tawaran 3</span><strong>Rp 6.050 / kg</strong></div>
+          <div class="wt-mock-head">
+            <div>
+              <h4>Padi · 2 ton</h4>
+              <small>Harga dasar Rp 6.000 / kg</small>
+            </div>
+            <span class="wt-mock-tag"><i class="wt-dot" aria-hidden="true"></i>Lelang aktif</span>
+          </div>
+          <div class="wt-bid wt-bid--top"><span>Tawaran 1 · Tunai</span><strong>Rp 6.350 / kg</strong></div>
+          <div class="wt-bid"><span>Tawaran 2 · Transfer</span><strong>Rp 6.200 / kg</strong></div>
+          <div class="wt-bid"><span>Tawaran 3 · Tunai</span><strong>Rp 6.050 / kg</strong></div>
         </div>
       </div>
     </div>
@@ -258,8 +287,13 @@ include __DIR__ . '/includes/header.php';
       <!-- EDIT: ganti dengan screenshot halaman ERP -->
       <div class="wt-feature-visual">
         <div class="wt-mock">
-          <span class="wt-mock-tag">Contoh ilustrasi</span>
-          <h4>Musim tanam ke-1</h4>
+          <div class="wt-mock-head">
+            <div>
+              <h4>Musim tanam ke-1</h4>
+              <small>Rekap lelang &amp; biaya modal</small>
+            </div>
+            <span class="wt-mock-tag">Berjalan</span>
+          </div>
           <div class="wt-row"><span>Pendapatan</span><strong>Rp 18.500.000</strong></div>
           <div class="wt-row"><span>Biaya modal</span><strong>Rp 11.200.000</strong></div>
           <div class="wt-row wt-row--sum"><span>Laba bersih</span><strong>Rp 7.300.000</strong></div>

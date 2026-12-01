@@ -18,7 +18,7 @@ if (!function_exists('au_ikon')) {
             'gavel'   => '<rect x="9" y="5.5" width="12" height="7" rx="1.5" transform="rotate(45 15 9)"/><line x1="4.5" y1="19.5" x2="12.5" y2="11.5"/><line x1="3" y1="21" x2="11" y2="21"/>',
             'box'     => '<path d="M12 3l8 4.2v9.6L12 21l-8-4.2V7.2z"/><path d="M4 7.2l8 4.3 8-4.3M12 11.5V21"/>',
         ];
-        return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' . ($p[$k] ?? '') . '</svg>';
+        return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' . ($p[$k] ?? '') . '</svg>';
     }
 }
 

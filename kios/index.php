@@ -144,7 +144,6 @@ include __DIR__ . '/../includes/sidebar.php';
               <p>Perbarui katalog saprotan agar petani dapat menemukan produk Anda.</p>
               <a class="btn" href="<?= BASE_URL ?>/kios/produk_form.php">Tambah produk</a>
             </div>
-            <span class="cta-decoration" aria-hidden="true"></span>
           </section>
         <?php endif; ?>
       </div>

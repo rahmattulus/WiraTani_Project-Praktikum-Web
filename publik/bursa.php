@@ -28,7 +28,7 @@ if (!function_exists('bk_ikon')) {
             'worker'   => '<path d="M8.5 8a3.5 3.5 0 0 1 7 0"/><path d="M6 8h12"/><path d="M9 8v1.5a3 3 0 0 0 6 0V8"/><path d="M5 20c0-3.3 3.1-5.5 7-5.5s7 2.2 7 5.5"/>',
             'arrow'    => '<path d="M5 12h14M13 6l6 6-6 6"/>',
         ];
-        return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' . ($p[$k] ?? '') . '</svg>';
+        return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' . ($p[$k] ?? '') . '</svg>';
     }
 }
 

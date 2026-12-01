@@ -172,31 +172,20 @@ include __DIR__ . '/../includes/sidebar.php';
           <div class="dash-r1">
             <article class="stat">
               <p class="stat-label">Pendapatan semua musim</p>
-              <div class="stat-head">
-                <p class="stat-value"><?= e(format_rupiah($pendapatan)) ?></p>
-                <div class="spark" aria-label="Grafik pendapatan 6 bulan">
-                  <?php foreach ($spark_pendapatan as $tinggi): ?>
-                    <i style="--h: <?= $tinggi ?>"></i>
-                  <?php endforeach; ?>
-                </div>
-              </div>
+              <p class="stat-value"><?= e(format_rupiah($pendapatan)) ?></p>
+              <p class="stat-sub">Dari lelang panen selesai</p>
             </article>
             <article class="stat">
               <p class="stat-label">Total biaya</p>
-              <div class="stat-head">
-                <p class="stat-value"><?= e(format_rupiah($pengeluaran)) ?></p>
-                <div class="spark stat-down" aria-label="Grafik biaya 6 bulan">
-                  <?php foreach ($spark_pengeluaran as $tinggi): ?>
-                    <i style="--h: <?= $tinggi ?>"></i>
-                  <?php endforeach; ?>
-                </div>
-              </div>
+              <p class="stat-value"><?= e(format_rupiah($pengeluaran)) ?></p>
+              <p class="stat-sub">Pupuk, bibit, alat &amp; tenaga</p>
             </article>
             <article class="stat <?= $laba_rugi >= 0 ? 'stat-up' : 'stat-down' ?>">
               <p class="stat-label">Laba/rugi bersih</p>
               <p class="stat-value <?= $laba_rugi >= 0 ? 'stat-up' : 'stat-down' ?>">
                 <?= $laba_rugi < 0 ? '-' : '' ?><?= e(format_rupiah(abs($laba_rugi))) ?>
               </p>
+              <p class="stat-sub"><?= $laba_rugi >= 0 ? 'Surplus usaha tani' : 'Defisit terhadap modal' ?></p>
             </article>
           </div>
 
@@ -229,7 +218,7 @@ include __DIR__ . '/../includes/sidebar.php';
             </section>
 
             <section class="card-dark panen-terdekat">
-              <p class="stat-label" style="color: var(--nav-text);">Panen terdekat</p>
+              <p class="stat-label">Panen terdekat</p>
               <?php if ($panen_terdekat): ?>
                 <h2><?= e($panen_terdekat['komoditas']) ?></h2>
                 <p><?= e(number_format((float) $panen_terdekat['estimasi_tonase'], 0, ',', '.')) ?> kg · <?= e(format_tanggal($panen_terdekat['tanggal_panen'])) ?></p>
@@ -251,7 +240,6 @@ include __DIR__ . '/../includes/sidebar.php';
                 <p>Publikasikan hasil panen kepada tengkulak.</p>
                 <a class="btn" href="<?= BASE_URL ?>/petani/lelang/form.php">Buat lelang</a>
               </div>
-              <span class="cta-decoration" aria-hidden="true"></span>
             </section>
           </div>
 
