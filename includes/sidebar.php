@@ -30,10 +30,14 @@ $semua_menu = [
 ];
 ?>
   <aside class="sidebar" id="sidebar">
-    <div class="brand"><span aria-hidden="true">
-      <img src="<?= BASE_URL ?>/assets/img/wiratani-icon.svg" alt="WiraTani" height="40">
-    </span> WiraTani</div>
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <img src="<?= BASE_URL ?>/assets/img/wiratani-icon.svg" alt="" width="28" height="33">
+      </span>
+      <span>WiraTani</span>
+    </div>
     <nav aria-label="Menu <?= e($role_sekarang) ?>">
+      <p class="nav-label">Navigasi</p>
       <ul class="nav-list">
 <?php foreach ($semua_menu[$role_sekarang] as [$kunci, $label, $berkas, $ikon]): ?>
         <li>
@@ -41,7 +45,7 @@ $semua_menu = [
              href="<?= BASE_URL . '/' . e($role_sekarang) . '/' . $berkas ?>"
              <?= $kunci === $menu_aktif ? 'aria-current="page"' : '' ?>>
             <span class="icon" aria-hidden="true">
-              <img src="<?= BASE_URL ?>/assets/img/<?= e($ikon) ?>?v=2" alt="" width="20" height="20">
+              <img src="<?= BASE_URL ?>/assets/img/<?= e($ikon) ?>?v=2" alt="" width="18" height="18">
             </span><?= e($label) ?>
           </a>
         </li>
@@ -50,7 +54,7 @@ $semua_menu = [
         <li>
           <a class="nav-item" href="<?= BASE_URL ?>/auth/logout.php">
             <span class="icon" aria-hidden="true">
-              <img src="<?= BASE_URL ?>/assets/img/logout.svg?v=2" alt="" width="20" height="20">
+              <img src="<?= BASE_URL ?>/assets/img/logout.svg?v=2" alt="" width="18" height="18">
             </span>Keluar
           </a>
         </li>
@@ -62,9 +66,13 @@ $semua_menu = [
   <div class="main">
     <header class="topbar">
       <div class="topbar-start">
-        <button class="menu-btn" type="button" aria-label="Buka menu" aria-controls="sidebar">☰</button>
+        <button class="menu-btn" type="button" aria-label="Buka menu" aria-controls="sidebar">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
         <div>
-          <p class="topbar-greeting">Selamat datang kembali, <?= e($_SESSION['nama']) ?></p>
+          <p class="topbar-greeting">Ruang kerja <?= e(['petani' => 'petani', 'tengkulak' => 'tengkulak', 'kios' => 'kios tani'][$role_sekarang] ?? $role_sekarang) ?></p>
           <h1><?= e($judul_halaman) ?></h1>
         </div>
       </div>

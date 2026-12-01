@@ -223,7 +223,7 @@ include __DIR__ . '/../includes/sidebar.php';
 
           <?php if ($tawaran_unggul): ?>
             <section class="card-dark">
-              <p class="stat-label" style="color: var(--nav-text);">Tawaran saya yang sedang unggul</p>
+              <p class="stat-label">Tawaran saya yang sedang unggul</p>
               <h2><?= e($tawaran_unggul['komoditas']) ?></h2>
               <p><?= e($tawaran_unggul['nama_petani']) ?> · <?= e($tawaran_unggul['lokasi']) ?></p>
               <p><strong><?= e(format_rupiah($tawaran_unggul['harga_tawar'])) ?>/kg</strong></p>
@@ -232,7 +232,7 @@ include __DIR__ . '/../includes/sidebar.php';
             </section>
           <?php else: ?>
             <section class="card-dark">
-              <p class="stat-label" style="color: var(--nav-text);">Tawaran saya yang sedang unggul</p>
+              <p class="stat-label">Tawaran saya yang sedang unggul</p>
               <h2>Belum ada tawaran unggul</h2>
               <p>Ikuti lelang aktif dan ajukan penawaran terbaik Anda.</p>
             </section>
@@ -244,7 +244,6 @@ include __DIR__ . '/../includes/sidebar.php';
               <p>Temukan hasil panen dan ajukan tawaran baru.</p>
               <a class="btn" href="<?= BASE_URL ?>/tengkulak/pasar/index.php">Jelajahi pasar lelang</a>
             </div>
-            <span class="cta-decoration" aria-hidden="true"></span>
           </section>
         <?php endif; ?>
       </div>

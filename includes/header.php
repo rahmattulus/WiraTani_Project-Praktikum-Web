@@ -20,20 +20,26 @@ $judul_halaman = $judul_halaman ?? 'WiraTani';
   <link rel="stylesheet" href="<?= BASE_URL ?>/assets/css/style.css?v=<?= filemtime(__DIR__ . '/../assets/css/style.css') ?>">
 </head>
 <body>
-<?php if ($layout === 'publik'): ?>
+<?php if ($layout === 'publik'):
+  $halaman_sekarang = basename($_SERVER['PHP_SELF'] ?? '');
+?>
   <header class="public-nav">
-    <a class="brand" href="<?= BASE_URL ?>/index.php"><span aria-hidden="true">
-      <img src="<?= BASE_URL ?>/assets/img/wiratani-icon.svg" alt="WiraTani" height="40">
-    </span> WiraTani</a>
+    <a class="brand" href="<?= BASE_URL ?>/index.php">
+      <span class="brand-mark" aria-hidden="true">
+        <img src="<?= BASE_URL ?>/assets/img/wiratani-icon.svg" alt="" width="28" height="33">
+      </span>
+      <span>WiraTani</span>
+    </a>
     <button class="public-nav-toggle" type="button" aria-label="Buka menu" aria-controls="public-nav-links" aria-expanded="false">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
         <path d="M4 6h16M4 12h16M4 18h16"/>
       </svg>
     </button>
     <nav class="public-nav-links" id="public-nav-links" aria-label="Menu utama">
-      <a href="<?= BASE_URL ?>/index.php">Beranda</a>
-      <a href="<?= BASE_URL ?>/publik/bursa.php">Bursa Kerja</a>
-      <a href="<?= BASE_URL ?>/auth/login.php">Masuk</a>
+      <a href="<?= BASE_URL ?>/index.php"<?= $halaman_sekarang === 'index.php' ? ' class="is-active"' : '' ?>>Beranda</a>
+      <a href="<?= BASE_URL ?>/publik/bursa.php"<?= $halaman_sekarang === 'bursa.php' || $halaman_sekarang === 'detail_lowongan.php' ? ' class="is-active"' : '' ?>>Bursa Kerja</a>
+      <a href="<?= BASE_URL ?>/auth/login.php"<?= $halaman_sekarang === 'login.php' ? ' class="is-active"' : '' ?>>Masuk</a>
+      <a class="public-nav-cta" href="<?= BASE_URL ?>/auth/register.php">Daftar</a>
     </nav>
   </header>
   <main class="content">

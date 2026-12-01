@@ -53,7 +53,7 @@ include __DIR__ . '/../includes/header.php';
 ?>
     <div class="au-wrap">
       <div class="au-shell">
-        <?php au_panel('Selamat datang kembali', 'Masuk untuk mengelola lelang, catatan keuangan, pesanan, atau lowongan kerjamu.'); ?>
+        <?php au_panel('Masuk ke ruang kerja WiraTani', 'Kelola lelang hasil panen, catatan keuangan musim tanam, pesanan saprotan, dan lowongan kerja harian.'); ?>
 
         <section class="au-side">
           <h1>Masuk ke WiraTani</h1>
